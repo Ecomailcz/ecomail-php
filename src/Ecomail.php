@@ -770,7 +770,9 @@ class Ecomail
             }
         }
 
-        curl_close($ch);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
 
         switch ($this->response) {
             case self::JSONArray:
